@@ -1,0 +1,33 @@
+erDiagram
+    readers ||--o{ loans : "1:N"
+    books   ||--o{ loans : "1:N"
+    books   ||--o{ book_authors : "1:N"
+    authors ||--o{ book_authors : "1:N"
+    readers { int reader_id PK
+              varchar full_name
+              varchar email UK
+              varchar phone
+              date registered_at
+              boolean is_active }
+    authors { int author_id PK
+              varchar full_name
+              varchar country
+              int birth_year }
+    books   { int book_id PK
+              varchar title
+              varchar isbn UK
+              varchar genre
+              int publish_year
+              text description
+              numeric price
+              int copies_total }
+    book_authors { int book_id PK,FK
+                   int author_id PK,FK }
+    loans   { int loan_id PK
+              int reader_id FK
+              int book_id FK
+              date loan_date
+              date due_date
+              date return_date
+              numeric fine
+              varchar status }

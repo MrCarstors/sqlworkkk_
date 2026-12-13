@@ -1,0 +1,2 @@
+ОШИБКА:  INSERT или UPDATE в таблице "loans" нарушает ограничение внешнего ключа "loans_reader_id_fkey"
+DETAIL:  Ключ (reader_id)=(9999) отсутствует в таблице "readers".

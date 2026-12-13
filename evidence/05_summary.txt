@@ -1,0 +1,5 @@
+Запрос: SELECT loan_id, book_id, loan_date FROM loans WHERE reader_id = 777 ORDER BY loan_date;  (loans ~20000 строк)
+ДО индексов:    Execution Time (3 замера, мс): 1.446 1.429 1.848  | медиана: 1.446 мс
+                тип сканирования: Seq Scan
+ПОСЛЕ индексов: Execution Time (3 замера, мс): 0.181 0.091 0.084  | медиана: 0.091 мс
+                тип сканирования: Bitmap Heap Scan

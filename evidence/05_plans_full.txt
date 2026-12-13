@@ -1,0 +1,126 @@
+DROP INDEX
+DROP INDEX
+ setseed 
+---------
+ 
+(1 row)
+
+INSERT 0 2000
+INSERT 0 20000
+ loans_total 
+-------------
+       20025
+(1 row)
+
+ANALYZE
+##BEFORE_1
+                                                 QUERY PLAN                                                  
+-------------------------------------------------------------------------------------------------------------
+ Sort  (cost=417.48..417.50 rows=10 width=12) (actual time=1.423..1.424 rows=12.00 loops=1)
+   Sort Key: loan_date
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=167
+   ->  Seq Scan on loans  (cost=0.00..417.31 rows=10 width=12) (actual time=0.032..1.398 rows=12.00 loops=1)
+         Filter: (reader_id = 777)
+         Rows Removed by Filter: 20013
+         Buffers: shared hit=167
+ Planning:
+   Buffers: shared hit=39
+ Planning Time: 1.802 ms
+ Execution Time: 1.446 ms
+(12 rows)
+
+##BEFORE_2
+                                                 QUERY PLAN                                                  
+-------------------------------------------------------------------------------------------------------------
+ Sort  (cost=417.48..417.50 rows=10 width=12) (actual time=1.413..1.414 rows=12.00 loops=1)
+   Sort Key: loan_date
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=167
+   ->  Seq Scan on loans  (cost=0.00..417.31 rows=10 width=12) (actual time=0.032..1.404 rows=12.00 loops=1)
+         Filter: (reader_id = 777)
+         Rows Removed by Filter: 20013
+         Buffers: shared hit=167
+ Planning Time: 0.077 ms
+ Execution Time: 1.429 ms
+(10 rows)
+
+##BEFORE_3
+                                                 QUERY PLAN                                                  
+-------------------------------------------------------------------------------------------------------------
+ Sort  (cost=417.48..417.50 rows=10 width=12) (actual time=1.834..1.835 rows=12.00 loops=1)
+   Sort Key: loan_date
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=167
+   ->  Seq Scan on loans  (cost=0.00..417.31 rows=10 width=12) (actual time=0.026..1.827 rows=12.00 loops=1)
+         Filter: (reader_id = 777)
+         Rows Removed by Filter: 20013
+         Buffers: shared hit=167
+ Planning Time: 0.059 ms
+ Execution Time: 1.848 ms
+(10 rows)
+
+##INDEXES
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+##AFTER_1
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=37.31..37.34 rows=10 width=12) (actual time=0.141..0.142 rows=12.00 loops=1)
+   Sort Key: loan_date
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=12 read=2
+   ->  Bitmap Heap Scan on loans  (cost=4.37..37.15 rows=10 width=12) (actual time=0.108..0.128 rows=12.00 loops=1)
+         Recheck Cond: (reader_id = 777)
+         Heap Blocks: exact=12
+         Buffers: shared hit=12 read=2
+         ->  Bitmap Index Scan on idx_loans_reader_id  (cost=0.00..4.36 rows=10 width=0) (actual time=0.083..0.083 rows=12.00 loops=1)
+               Index Cond: (reader_id = 777)
+               Index Searches: 1
+               Buffers: shared read=2
+ Planning:
+   Buffers: shared hit=19 read=2
+ Planning Time: 0.516 ms
+ Execution Time: 0.181 ms
+(16 rows)
+
+##AFTER_2
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=37.31..37.34 rows=10 width=12) (actual time=0.063..0.065 rows=12.00 loops=1)
+   Sort Key: loan_date
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=14
+   ->  Bitmap Heap Scan on loans  (cost=4.37..37.15 rows=10 width=12) (actual time=0.034..0.053 rows=12.00 loops=1)
+         Recheck Cond: (reader_id = 777)
+         Heap Blocks: exact=12
+         Buffers: shared hit=14
+         ->  Bitmap Index Scan on idx_loans_reader_id  (cost=0.00..4.36 rows=10 width=0) (actual time=0.013..0.013 rows=12.00 loops=1)
+               Index Cond: (reader_id = 777)
+               Index Searches: 1
+               Buffers: shared hit=2
+ Planning Time: 0.129 ms
+ Execution Time: 0.091 ms
+(14 rows)
+
+##AFTER_3
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=37.31..37.34 rows=10 width=12) (actual time=0.059..0.061 rows=12.00 loops=1)
+   Sort Key: loan_date
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=14
+   ->  Bitmap Heap Scan on loans  (cost=4.37..37.15 rows=10 width=12) (actual time=0.033..0.049 rows=12.00 loops=1)
+         Recheck Cond: (reader_id = 777)
+         Heap Blocks: exact=12
+         Buffers: shared hit=14
+         ->  Bitmap Index Scan on idx_loans_reader_id  (cost=0.00..4.36 rows=10 width=0) (actual time=0.012..0.012 rows=12.00 loops=1)
+               Index Cond: (reader_id = 777)
+               Index Searches: 1
+               Buffers: shared hit=2
+ Planning Time: 0.118 ms
+ Execution Time: 0.084 ms
+(14 rows)
+
+##END

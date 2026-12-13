@@ -1,0 +1,10 @@
+              List of tables
+ Schema |     Name     | Type  |  Owner   
+--------+--------------+-------+----------
+ public | authors      | table | postgres
+ public | book_authors | table | postgres
+ public | books        | table | postgres
+ public | loans        | table | postgres
+ public | readers      | table | postgres
+(5 rows)
+

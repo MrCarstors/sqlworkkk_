@@ -1,0 +1,5 @@
+readers|10
+authors|8
+books|15
+book_authors|17
+loans|25
